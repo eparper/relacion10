@@ -87,14 +87,14 @@ $acceso = new Acceso();
 //el objeto de la clase del ACL para tenerlo en todas partes
 $aclBD = new ACLBD($servidor, $usuario, $contrasenia, $basedatos);
 
-$aclBD->anadirRole("normales",[]);
-$aclBD->anadirRole("profesores",[1=>true, 2=>true]);
-$aclBD->anadirRole("administradores",[1=>true, 2=>true, 3=>true]);
+$aclBD->anadirRole("compradores",[8=>true]);
+$aclBD->anadirRole("administrativos",[8=>true, 9=>true]);
+$aclBD->anadirRole("administradores",[9=>true, 10=>true]);
 
 //añade los usuario
-$aclBD->anadirUsuario("Alumno","alumno","alum",
-                            $aclBD->getCodRole("normales")); //estos NO pueden ver el CRUD
-$aclBD->anadirUsuario("Profesor","profesor","profe",
-                            $aclBD->getCodRole("profesores")); //estos pueden ver el crud usuarios pero NO pueden modificar ni borrar
-$aclBD->anadirUsuario("Noemí Parejo","noemi","noe",
+$aclBD->anadirUsuario("comprador de prueba","comprador","com",
+                            $aclBD->getCodRole("compradores")); //estos NO pueden ver el CRUD
+$aclBD->anadirUsuario("administrativo de prueba","administrativo","admin",
+                            $aclBD->getCodRole("administrativos")); //estos pueden ver el crud usuarios pero NO pueden modificar ni borrar
+$aclBD->anadirUsuario("administrador de prueba","administrador","adminis",
                             $aclBD->getCodRole("administradores"));
